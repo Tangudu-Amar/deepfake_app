@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Deepfake Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Deepfake Detection</h1>
+    <p><b>Binary Classification:</b> REAL vs FAKE</p>
+
+    <!-- Upload section -->
+    <div class="upload-section">
+        <input type="file" id="imageInput" accept="image/*" onchange="previewImage()" />
+        <button onclick="uploadImage()">Predict</button>
+    </div>
+
+    <!-- Original image preview (before inference) -->
+    <div id="preview-container" style="margin-top:20px;">
+        <h3>Uploaded Image (Preview)</h3>
+        <img id="preview" style="display:none; max-width:300px;" />
+    </div>
+
+    <!-- Prediction result -->
+    <div id="result" style="margin-top:20px;"></div>
+    <div id="confidence" style="margin-top:5px;"></div>
+
+    <!-- Visualization section -->
+    <div id="visuals" style="margin-top:30px; display:none;">
+        <h3>Model Visual Analysis</h3>
+
+        <div style="display:flex; gap:30px; flex-wrap:wrap;">
+
+            <!-- Original image -->
+            <div>
+                <h4>Original Image</h4>
+                <img id="originalImage" style="max-width:250px;" />
+            </div>
+
+            <!-- Cropped face -->
+            <div>
+                <h4>Cropped Face (Model Input)</h4>
+                <img id="faceImage" style="max-width:250px;" />
+            </div>
+
+            <!-- Grad-CAM -->
+            <div>
+                <h4>Cropped-Face Grad-CAM</h4>
+                <img id="gradcam" style="max-width:250px;" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Gemini explanation -->
+    <div id="explanation" style="margin-top:30px;"></div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
